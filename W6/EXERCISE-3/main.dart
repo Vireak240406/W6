@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'ui/screens/temperature_screen.dart';
+import 'package:my_app/W6/EXERCISE-3/ui/screens/temperature_screen.dart';
+
 import 'ui/screens/welcome_screen.dart';
  
 class TemperatureApp extends StatefulWidget {
@@ -12,19 +13,17 @@ class TemperatureApp extends StatefulWidget {
 }
 
 class _TemperatureAppState extends State<TemperatureApp> {
-  bool isSelect = false;
-  void switchScreen(){
+  bool _showWelcome=true;
+  void _switchScreen(){
     setState(() {
-      isSelect =true;
+      _showWelcome=false;
     });
   }
   
   @override
   Widget build(context) {
-    
 
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       home: Scaffold(
         body: Container(
           decoration: const BoxDecoration(
@@ -37,7 +36,7 @@ class _TemperatureAppState extends State<TemperatureApp> {
               end: Alignment.bottomRight,
             ),
           ),
-          child: isSelect ? const TemperatureScreen():WelcomeScreen(onStartPressed: switchScreen),//const WelcomeScreen(),
+          child: _showWelcome ? WelcomeScreen(onStart:_switchScreen):TemperatureScreen(),//const WelcomeScreen(),
         ),
       ),
     );
